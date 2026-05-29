@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Task Scheduler - PDC Project</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <i class="fas fa-network-wired"></i>
+            <h1>Distributed Task Scheduler</h1>
+        </div>
+        <div class="subtitle">Parallel & Distributed Computing Project</div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- System Status Cards -->
+        <section class="status-section">
+            <h2><i class="fas fa-chart-line"></i> System Status</h2>
+            <div class="status-grid">
+                <div class="status-card total">
+                    <i class="fas fa-tasks"></i>
+                    <div class="info">
+                        <span class="number" id="total-tasks">0</span>
+                        <span class="label">Total Tasks</span>
+                    </div>
+                </div>
+                <div class="status-card pending">
+                    <i class="fas fa-clock"></i>
+                    <div class="info">
+                        <span class="number" id="pending-tasks">0</span>
+                        <span class="label">Pending</span>
+                    </div>
+                </div>
+                <div class="status-card running">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <div class="info">
+                        <span class="number" id="running-tasks">0</span>
+                        <span class="label">Running</span>
+                    </div>
+                </div>
+                <div class="status-card completed">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="info">
+                        <span class="number" id="completed-tasks">0</span>
+                        <span class="label">Completed</span>
+                    </div>
+                </div>
+                <div class="status-card workers">
+                    <i class="fas fa-server"></i>
+                    <div class="info">
+                        <span class="number" id="active-workers">0</span>
+                        <span class="label">Active Workers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Task Section -->
+        <section class="add-task-section">
+            <h2><i class="fas fa-plus-circle"></i> Add New Task</h2>
+            <form id="add-task-form" class="task-form">
+                <div class="form-group">
+                    <label for="task-name">Task Name:</label>
+                    <input type="text" id="task-name" placeholder="e.g., Data Processing, Image Analysis" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority (1-10):</label>
+                    <input type="range" id="task-priority" min="1" max="10" value="5">
+                    <span id="priority-value">5</span>
+                </div>
+                <div class="form-group">
+                    <label for="task-complexity">Complexity (1-20):</label>
+                    <input type="range" id="task-complexity" min="1" max="20" value="10">
+                    <span id="complexity-value">10</span>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-rocket"></i> Submit Task
+                </button>
+            </form>
+        </section>
+
+        <!-- Two Column Layout -->
+        <div class="two-column">
+            
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <h2><i class="fas fa-list"></i> Tasks Queue</h2>
+                <div class="tasks-container" id="tasks-list">
+                    <!-- Tasks will be loaded dynamically -->
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No tasks yet. Add a task to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workers List -->
+            <section class="workers-section">
+                <h2><i class="fas fa-users-cog"></i> Distributed Workers</h2>
+                <div class="workers-container" id="workers-list">
+                    <!-- Workers will be loaded dynamically -->
+                    <div class="empty-state">
+                        <i class="fas fa-server"></i>
+                        <p>No workers registered yet.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PDC Concepts Info -->
+        <section class="info-section">
+            <h2><i class="fas fa-info-circle"></i> PDC Concepts Demonstrated</h2>
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <i class="fas fa-layer-group"></i>
+                    <h3>Parallel Computing</h3>
+                    <p>Multiple tasks execute simultaneously using multi-threading. Each worker processes tasks in parallel threads.</p>
+                </div>
+                <div class="concept-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Distributed Computing</h3>
+                    <p>Tasks are distributed across multiple worker nodes. Workers register dynamically and get assigned tasks.</p>
+                </div>
+                <div class="concept-card">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Load Balancing</h3>
+                    <p>Tasks are assigned to idle workers automatically. Priority queue ensures important tasks run first.</p>
+                </div>
+                <div class="concept-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Fault Tolerance</h3>
+                    <p>If a worker fails, tasks can be reassigned. System tracks progress and maintains state.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p> Parallel & Distributed Computing | Built with Python + HTML/CSS/JS</p>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Task added successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
